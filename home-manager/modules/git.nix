@@ -1,15 +1,13 @@
 {
   programs.git = {
-  enable = true;
+    enable = true;
 
-   settings = {
+    settings = {
       user = {
         name = "aminovich7";
         email = "m.aminovich7@gmail.com";
       };
       init.defaultBranch = "main";
     };
-
-
   };
 }

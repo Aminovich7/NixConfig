@@ -1,11 +1,13 @@
-{config, pkgs, ...}:{
-    imports = [
-        ./modules/default.nix
-    ];
+{
+  config,
+  pkgs,
+  ...
+}: {
+  imports = [
+    ./modules/default.nix
+  ];
 
-    home.username = "cxyengineer";
-    home.homeDirectory = "/home/cxyengineer";
-    home.stateVersion = "26.05";
-
-
+  home.username = "cxyengineer";
+  home.homeDirectory = "/home/cxyengineer";
+  home.stateVersion = "26.05";
 }

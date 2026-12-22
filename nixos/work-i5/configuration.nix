@@ -1,17 +1,18 @@
-{ config, pkgs, lib, ... }:
 {
-  imports =
-    [ # Include the results of the hardware scan.
-      ./hardware-configuration.nix
-    ];
-
-
+  config,
+  pkgs,
+  lib,
+  ...
+}: {
+  imports = [
+    # Include the results of the hardware scan.
+    ./hardware-configuration.nix
+  ];
 
   # Bootloader.
   boot.loader.systemd-boot.enable = true;
   boot.loader.efi.canTouchEfiVariables = true;
   networking.hostName = "cxyhost"; # Define your hostname.
-
 
   #Flake
   nix.settings.experimental-features = ["nix-command" "flakes"];
@@ -50,19 +51,16 @@
     pulse.enable = true;
   };
 
-
-
   # Define a user account. Don't forget to set a password with ‘passwd’.
   programs.zsh.enable = true;
   users.defaultUserShell = pkgs.zsh;
   users.users.cxywork = {
     isNormalUser = true;
     description = "X";
-    extraGroups = [ "networkmanager" "wheel" ];
+    extraGroups = ["networkmanager" "wheel"];
     packages = with pkgs; [
-    #  thunderbird
+      #  thunderbird
     ];
-
   };
 
   # Install firefox.
@@ -82,11 +80,10 @@
     gnome-extension-manager
     remmina
     element-desktop
-
+    direnv
   ];
 
   services.openssh.enable = true;
 
   system.stateVersion = "26.05"; # Do not change it!!
-
 }
