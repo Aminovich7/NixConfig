@@ -2,7 +2,8 @@
   config,
   pkgs,
   ...
-}: {
+}:
+{
   programs.zsh = {
     enable = true;
     enableCompletion = true;
@@ -12,5 +13,10 @@
       eval "$(starship init zsh)"
       eval "$(direnv hook zsh)"
     '';
+
+    shellAliases = {
+      cls = "clear";
+      zed = "zededitor";
+    };
   };
 }
