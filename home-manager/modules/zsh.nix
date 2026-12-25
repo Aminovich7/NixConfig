@@ -10,6 +10,7 @@
     autosuggestion.enable = true;
     initContent = ''
       eval "$(starship init zsh)"
+      eval "$(direnv hook zsh)"
     '';
   };
 }
