@@ -24,17 +24,12 @@
   in {
     formatter = forAllSystems (system: let pkgs = nixpkgs.legacyPackages.${system}; in pkgs.alejandra);
 
-    nixosModules = {
-      extra-extra = import ./modules/extra-extra.nix
-    };
-
     nixosConfigurations = {
       cxyhost = nixpkgs.lib.nixosSystem {
         system = "x86_64-linux";
         modules = [
           ./nixos/work-i5/configuration.nix
           home-manager.nixosModules.home-manager
-          self.nixosModules.extra-extra
           {
             home-manager.useUserPackages = true;
             home-manager.useGlobalPkgs = true;
@@ -47,8 +42,6 @@
       cxynix = nixpkgs.lib.nixosSystem {
         system = "x86_64-linux";
         modules = [
-          self.nixosModules.extra-extra
-
           ./nixos/home-r9/configuration.nix
           home-manager.nixosModules.home-manager
           {

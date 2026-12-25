@@ -7,8 +7,6 @@
   imports = [
     # Include the results of the hardware scan.
     ./harware-configuration.nix
-
-    ./extra-extra.nix
   ];
 
   networking.hostName = "cxynix"; # Define your hostname.
