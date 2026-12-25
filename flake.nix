@@ -14,6 +14,7 @@
     self,
     nixpkgs,
     home-manager,
+
     ...
   }: let
     forAllSystems = nixpkgs.lib.genAttrs [
@@ -52,12 +53,12 @@
           }
         ];
       };
-
-      devShells = forAllSystems (system: let
-        pkgs = nixpkgs.legacyPackages.${system};
-      in {
-        default = import ./shell.nix {inherit pkgs;};
-      });
     };
+
+    devShells = forAllSystems (system: let
+      pkgs = nixpkgs.legacyPackages.${system};
+    in {
+      default = import ./shell.nix {inherit pkgs;};
+    });
   };
 }

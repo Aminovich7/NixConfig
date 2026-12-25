@@ -9,6 +9,19 @@
     ./harware-configuration.nix
   ];
 
+
+  # Bootloader.
+    boot.loader = {
+      systemd-boot = {
+        enable = true;
+      };
+      efi = {
+        canTouchEfiVariables = true;
+        # Default mount point is /boot; override only if needed (e.g., /boot/efi)
+        # efiSysMountPoint = "/boot";
+      };
+    };
+
   networking.hostName = "cxynix"; # Define your hostname.
 
   #Flake
@@ -76,6 +89,7 @@
     fractal
     home-manager
     gnome-extension-manager
+    direnv
   ];
 
   system.stateVersion = "26.05"; # Do not change it!!

@@ -9,9 +9,20 @@
     ./hardware-configuration.nix
   ];
 
+
+
   # Bootloader.
-  boot.loader.systemd-boot.enable = true;
-  boot.loader.efi.canTouchEfiVariables = true;
+    boot.loader = {
+      systemd-boot = {
+        enable = true;
+      };
+      efi = {
+        canTouchEfiVariables = true;
+        # Default mount point is /boot; override only if needed (e.g., /boot/efi)
+        # efiSysMountPoint = "/boot";
+      };
+    };
+
   networking.hostName = "cxyhost"; # Define your hostname.
 
   #Flake
