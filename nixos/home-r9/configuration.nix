@@ -14,7 +14,7 @@
   boot.loader = {
     systemd-boot = {
       enable = true;
-      configurationLimit = 3;
+      # configurationLimit = 3;
     };
     efi = {
       canTouchEfiVariables = true;
@@ -24,11 +24,11 @@
   };
 
   # Automatically clean up generations older than 7 days
-  nix.gc = {
-    automatic = true;
-    dates = "weekly";
-    options = "--delete-older-than 30d";
-  };
+  # nix.gc = {
+  #   automatic = true;
+  #   dates = "weekly";
+  #   options = "--delete-older-than 30d";
+  # };
 
   networking.hostName = "cxynix"; # Define your hostname.
 
