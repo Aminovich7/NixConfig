@@ -14,12 +14,20 @@
   boot.loader = {
     systemd-boot = {
       enable = true;
+      configurationLimit = 3;
     };
     efi = {
       canTouchEfiVariables = true;
       # Default mount point is /boot; override only if needed (e.g., /boot/efi)
       # efiSysMountPoint = "/boot";
     };
+  };
+
+  # Automatically clean up generations older than 7 days
+  nix.gc = {
+    automatic = true;
+    dates = "weekly";
+    options = "--delete-older-than 30d";
   };
 
   networking.hostName = "cxynix"; # Define your hostname.
