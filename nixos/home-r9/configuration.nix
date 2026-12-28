@@ -3,29 +3,32 @@
   pkgs,
   lib,
   ...
-}: {
+}:
+{
   imports = [
     # Include the results of the hardware scan.
     ./harware-configuration.nix
   ];
 
-
   # Bootloader.
-    boot.loader = {
-      systemd-boot = {
-        enable = true;
-      };
-      efi = {
-        canTouchEfiVariables = true;
-        # Default mount point is /boot; override only if needed (e.g., /boot/efi)
-        # efiSysMountPoint = "/boot";
-      };
+  boot.loader = {
+    systemd-boot = {
+      enable = true;
     };
+    efi = {
+      canTouchEfiVariables = true;
+      # Default mount point is /boot; override only if needed (e.g., /boot/efi)
+      # efiSysMountPoint = "/boot";
+    };
+  };
 
   networking.hostName = "cxynix"; # Define your hostname.
 
   #Flake
-  nix.settings.experimental-features = ["nix-command" "flakes"];
+  nix.settings.experimental-features = [
+    "nix-command"
+    "flakes"
+  ];
 
   # Enable networking
   networking.networkmanager.enable = true;
@@ -67,7 +70,10 @@
   users.users.cxyengineer = {
     isNormalUser = true;
     description = "X";
-    extraGroups = ["networkmanager" "wheel"];
+    extraGroups = [
+      "networkmanager"
+      "wheel"
+    ];
     packages = with pkgs; [
       #  thunderbird
     ];
@@ -86,7 +92,7 @@
     zed-editor
     htop
     vim
-    fractal
+    element-desktop
     home-manager
     gnome-extension-manager
     direnv
